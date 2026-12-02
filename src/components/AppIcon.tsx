@@ -15,15 +15,13 @@ interface AppIconProps {
   product: Product;
   hideBadge?: boolean;
   tabIndex?: number;
-  onSelect?: (product: Product) => void;
-  shimmer?: boolean;
-  shimmerDelay?: number;
+  onSelect?: (product: Product, trigger: HTMLButtonElement) => void;
 }
 
 const ICON_SIZE = 54;
 
 const AppIcon = forwardRef<HTMLButtonElement, AppIconProps>(function AppIcon(
-  { product, hideBadge, tabIndex, onSelect, shimmer, shimmerDelay },
+  { product, hideBadge, tabIndex, onSelect },
   ref,
 ) {
   const deprecated = product.badge === null;
@@ -37,14 +35,14 @@ const AppIcon = forwardRef<HTMLButtonElement, AppIconProps>(function AppIcon(
   const firstLetter = product.name.charAt(0).toUpperCase();
 
   return (
-    <div role="gridcell">
+    <div role="gridcell" className="w-full min-w-0">
       <button
         ref={ref}
         type="button"
-        onClick={() => onSelect?.(product)}
+        onClick={(event) => onSelect?.(product, event.currentTarget)}
         aria-label={compositeLabel}
         tabIndex={tabIndex}
-        className="flex flex-col items-center gap-1 transition-all duration-150 ease-out hover:scale-105 hover:-translate-y-0.5 active:scale-[0.92] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
+        className="flex w-full flex-col items-center gap-1 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:scale-105 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.94] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
       >
         <div className="relative">
           {CUSTOM_ICON_IDS.has(product.id) ? (
@@ -71,24 +69,18 @@ const AppIcon = forwardRef<HTMLButtonElement, AppIconProps>(function AppIcon(
               )}
             </div>
           )}
-          {shimmer && (
-            <div
-              className="shimmer-foil absolute inset-0 rounded-[22.5%] pointer-events-none"
-              style={shimmerDelay ? { animationDelay: `${shimmerDelay}ms` } : undefined}
-            />
-          )}
           {product.badge && !hideBadge && (
             <span
               aria-hidden="true"
-              className={`absolute -top-[3px] -right-[3px] flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-white text-[10px] font-bold leading-none text-white ${badgeTailwindColorMap[product.badge]}`}
+              className={`absolute -top-[3px] -right-[3px] flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-surface text-[10px] font-bold leading-none text-slate-950 ${badgeTailwindColorMap[product.badge]}`}
             >
               {product.badge}
             </span>
           )}
         </div>
         <span
-          className={`max-w-[68px] truncate text-center text-[10px] font-medium leading-tight ${
-            deprecated ? "text-gray-500" : "text-[#333]"
+          className={`max-w-full truncate text-center text-xs font-medium leading-tight ${
+            deprecated ? "text-muted" : "text-foreground"
           }`}
         >
           {product.name}

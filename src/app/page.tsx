@@ -6,6 +6,6 @@ export default async function Home() {
   const { dock, grid } = splitDockProducts(sorted);
 
   return (
-    <PageContent variant="boot" dockProducts={dock} gridProducts={grid} />
+    <PageContent dockProducts={dock} gridProducts={grid} />
   );
 }

@@ -253,7 +253,7 @@ describe("AppStoreDrawer icon rendering", () => {
       />,
     );
 
-    expect(container.querySelector("svg")?.className.baseVal).toContain(
+    expect(container.querySelector("svg.lucide-joystick")?.getAttribute("class")).toContain(
       "-translate-x-0.5",
     );
   });

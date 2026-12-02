@@ -65,13 +65,13 @@ describe("AppIcon badge rendering", () => {
     expect(badge).toBeNull();
   });
 
-  it("badge has white 2px border", () => {
+  it("badge has a theme-aware 2px border", () => {
     const { container } = render(
       <AppIcon product={makeProduct({ badge: "L" })} />
     );
     const badge = container.querySelector("span.rounded-full")!;
     expect(badge.className).toContain("border-2");
-    expect(badge.className).toContain("border-white");
+    expect(badge.className).toContain("border-surface");
   });
 });
 
@@ -92,7 +92,7 @@ describe("AppIcon interaction classes", () => {
     );
     const link = container.querySelector("button")!;
     expect(link.className).toContain("hover:scale-105");
-    expect(link.className).toContain("active:scale-[0.92]");
+    expect(link.className).toContain("active:scale-[0.94]");
   });
 });
 
@@ -106,7 +106,7 @@ describe("AppIcon onSelect callback", () => {
     fireEvent.click(button);
 
     expect(onSelect).toHaveBeenCalledTimes(1);
-    expect(onSelect).toHaveBeenCalledWith(product);
+    expect(onSelect).toHaveBeenCalledWith(product, button);
   });
 });
 

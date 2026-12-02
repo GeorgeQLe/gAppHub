@@ -83,13 +83,13 @@ describe("SearchOverlay standalone", () => {
     expect(onDismiss).toHaveBeenCalled();
   });
 
-  it("renders the close icon in black", () => {
+  it("renders the close icon using the theme foreground", () => {
     render(
       <SearchOverlay visible={true} onSearch={vi.fn()} onDismiss={vi.fn()} />
     );
 
     expect(screen.getByRole("button", { name: "Close search" })).toHaveClass(
-      "text-black"
+      "text-foreground"
     );
   });
 });

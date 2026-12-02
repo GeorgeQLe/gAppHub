@@ -37,7 +37,9 @@ export default function SearchOverlay({
 
   return (
     <div
-      className={`absolute inset-x-0 top-0 z-20 transition-all duration-300 ease-out ${
+      inert={!visible}
+      aria-hidden={!visible}
+      className={`absolute inset-x-0 top-0 z-20 motion-safe:transition-[translate,opacity] motion-safe:duration-300 motion-safe:ease-out ${
         visible
           ? "translate-y-0 opacity-100"
           : "-translate-y-full opacity-0 pointer-events-none"
@@ -57,13 +59,13 @@ export default function SearchOverlay({
           onKeyDown={handleKeyDown}
           placeholder="Search apps..."
           aria-label="Search apps"
-          className="flex-1 h-9 px-3 text-sm text-black placeholder:text-black/40 bg-white/80 backdrop-blur-[10px] rounded-xl outline-none"
+          className="flex-1 h-10 min-w-0 rounded-xl bg-surface px-3 text-base text-foreground placeholder:text-muted focus-visible:outline-2 focus-visible:outline-blue-500"
         />
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Close search"
-          className="flex items-center justify-center w-7 h-7 rounded-full bg-white/30 text-black text-base leading-none active:bg-white/50"
+          className="flex items-center justify-center h-10 w-10 shrink-0 rounded-full bg-surface text-base leading-none text-foreground active:bg-surface-soft"
         >
           ×
         </button>

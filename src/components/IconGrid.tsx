@@ -10,7 +10,7 @@ import SearchOverlay from "@/components/SearchOverlay";
 
 const COLS = 4;
 const PULL_DOWN_THRESHOLD = 30;
-const GRID_PAGE_CLASSES = "w-full grid grid-cols-4 justify-items-center gap-x-5 gap-y-4 pt-[52px] pb-[180px] px-4 content-start";
+const GRID_PAGE_CLASSES = "w-full grid grid-cols-4 justify-items-center gap-x-3 gap-y-4 pt-[52px] pb-[180px] px-4 content-start";
 
 const BADGE_LABELS: Record<string, string> = {
   L: "live",
@@ -22,12 +22,11 @@ const BADGE_LABELS: Record<string, string> = {
 interface IconGridProps {
   products: Product[];
   drawerOpen?: boolean;
-  shimmer?: boolean;
-  onIconSelect?: (product: Product) => void;
+  onIconSelect?: (product: Product, trigger: HTMLButtonElement) => void;
   onSearchVisibilityChange?: (visible: boolean) => void;
 }
 
-export default function IconGrid({ products, drawerOpen, shimmer, onIconSelect, onSearchVisibilityChange }: IconGridProps) {
+export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchVisibilityChange }: IconGridProps) {
   const gridContainerRef = useRef<HTMLDivElement>(null);
   const iconsPerPage = useAvailableRows(gridContainerRef, drawerOpen);
   const [page, setPage] = useState(0);
@@ -199,13 +198,13 @@ export default function IconGrid({ products, drawerOpen, shimmer, onIconSelect, 
       />
 
       {visibleProducts.length === 0 ? (
-        <div className="flex items-center justify-center h-full text-white/60 text-sm">
+        <div className="flex items-center justify-center h-full text-base text-muted">
           No apps found
         </div>
       ) : (
         <>
           <div
-            className="flex h-full transition-transform duration-300 ease-out"
+            className="flex h-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
             style={{ transform: `translateX(-${safePage * 100}%)` }}
           >
             {pages.map((pageProducts, i) => (
@@ -220,14 +219,12 @@ export default function IconGrid({ products, drawerOpen, shimmer, onIconSelect, 
                       key={p.id}
                       tabIndex={j === focusedIndex ? 0 : -1}
                       onSelect={onIconSelect}
-                      shimmer={shimmer}
-                      shimmerDelay={j * 80}
                       ref={(el) => {
                         iconRefs.current[j] = el;
                       }}
                     />
                   ) : (
-                    <AppIcon product={p} key={p.id} tabIndex={-1} onSelect={onIconSelect} shimmer={shimmer} shimmerDelay={j * 80} />
+                    <AppIcon product={p} key={p.id} tabIndex={-1} onSelect={onIconSelect} />
                   ),
                 )}
               </div>

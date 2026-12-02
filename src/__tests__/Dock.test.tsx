@@ -39,11 +39,11 @@ describe("Dock", () => {
     expect(buttons).toHaveLength(4);
   });
 
-  it("has frosted glass classes", () => {
+  it("has a theme-aware frosted dock", () => {
     const { container } = render(<Dock products={dockProducts} />);
     const dock = container.firstElementChild!;
     expect(dock.className).toContain("backdrop-blur-[20px]");
-    expect(dock.className).toContain("bg-white/[0.72]");
+    expect(dock.className).toContain("bg-dock");
   });
 
   it("calls onIconSelect when a dock icon is clicked", () => {
@@ -54,7 +54,7 @@ describe("Dock", () => {
     fireEvent.click(buttons[0]);
 
     expect(onIconSelect).toHaveBeenCalledTimes(1);
-    expect(onIconSelect).toHaveBeenCalledWith(dockProducts[0]);
+    expect(onIconSelect).toHaveBeenCalledWith(dockProducts[0], buttons[0]);
   });
 
   it("hides badges on dock icons", () => {

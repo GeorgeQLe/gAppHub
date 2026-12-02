@@ -6,11 +6,10 @@ import AppIcon from "@/components/AppIcon";
 
 interface DockProps {
   products: Product[];
-  shimmer?: boolean;
-  onIconSelect?: (product: Product) => void;
+  onIconSelect?: (product: Product, trigger: HTMLButtonElement) => void;
 }
 
-export default function Dock({ products, shimmer, onIconSelect }: DockProps) {
+export default function Dock({ products, onIconSelect }: DockProps) {
   const [focusedIndex, setFocusedIndex] = useState(0);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const userInteracted = useRef(false);
@@ -52,7 +51,7 @@ export default function Dock({ products, shimmer, onIconSelect }: DockProps) {
       role="toolbar"
       aria-label="Pinned apps"
       onKeyDown={handleKeyDown}
-      className="absolute bottom-0 left-0 right-0 flex items-center justify-around rounded-b-[38px] border-t border-white/30 bg-white/[0.72] px-4 pb-4 pt-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] backdrop-blur-[20px]"
+      className="absolute bottom-0 left-0 right-0 flex items-center justify-around gap-3 rounded-b-[38px] border-t border-phone-border/45 bg-dock px-4 pt-2 pb-4 backdrop-blur-[20px]"
     >
       {products.map((p, i) => (
         <AppIcon
@@ -61,8 +60,6 @@ export default function Dock({ products, shimmer, onIconSelect }: DockProps) {
           key={p.id}
           tabIndex={i === focusedIndex ? 0 : -1}
           onSelect={onIconSelect}
-          shimmer={shimmer}
-          shimmerDelay={i * 80}
           ref={(el) => {
             iconRefs.current[i] = el;
           }}

@@ -90,12 +90,12 @@ describe("Dock accessibility", () => {
     expect(toolbar).toHaveAttribute("aria-label", "Pinned apps");
   });
 
-  it("has frosted glass and inset highlight classes", () => {
+  it("has a theme-aware surface and divider", () => {
     const { container } = render(<Dock products={dockProducts} />);
     const dock = container.firstElementChild!;
-    expect(dock.className).toContain("bg-white/[0.72]");
+    expect(dock.className).toContain("bg-dock");
     expect(dock.className).toContain(
-      "shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]",
+      "border-phone-border/45",
     );
   });
 });
