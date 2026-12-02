@@ -56,6 +56,11 @@ body {
   overscroll-behavior: none;
 }
 
+/* On a short screen, let the document scroll when details need more room. */
+.launcher-page:has([data-vittles-panel]) {
+  min-height: 40rem;
+}
+
 .tablet-scale {
   transform-origin: top center;
 }

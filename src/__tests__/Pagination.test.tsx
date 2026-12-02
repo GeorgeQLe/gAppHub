@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import PageDots from "@/components/PageDots";
@@ -101,6 +101,29 @@ describe("IconGrid swipe navigation", () => {
   const products = Array.from({ length: 30 }, (_, i) =>
     makeProduct({ id: `p-${i}`, name: `App ${i}` })
   );
+
+  it("does not activate the app after a swipe starting and ending on its button", () => {
+    const onSelect = vi.fn();
+    render(
+      <PhoneSwipeProvider>
+        <PhoneFrame>
+          <IconGrid products={products} onIconSelect={onSelect} />
+        </PhoneFrame>
+      </PhoneSwipeProvider>
+    );
+    const app = screen.getByRole("button", { name: "App 0, Live" });
+    fireEvent.mouseDown(app, { button: 0, clientX: 76, clientY: 10 });
+    fireEvent.mouseMove(app, { clientX: 8, clientY: 10 });
+    fireEvent.mouseUp(app, { button: 0, clientX: 8, clientY: 10 });
+    fireEvent.click(app, { detail: 1 });
+
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(screen.getAllByRole("tab")[1]).toHaveAttribute("aria-selected", "true");
+
+    const next = screen.getByRole("button", { name: "App 24, Live" });
+    fireEvent.click(next, { detail: 0 });
+    expect(onSelect).toHaveBeenCalledOnce();
+  });
 
   it("swipe left advances to next page", () => {
     render(

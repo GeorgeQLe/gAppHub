@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useRef,
   type ReactNode,
   type MouseEvent,
@@ -17,6 +18,7 @@ interface PhoneSwipeValue {
   mouseHandlers: {
     onMouseDown: (e: MouseEvent) => void;
     onDragStart: (e: DragEvent) => void;
+    onClickCapture: (e: MouseEvent) => void;
   };
   onWheel: (e: globalThis.WheelEvent) => void;
 }
@@ -29,35 +31,63 @@ export function usePhoneSwipe() {
 
 export function PhoneSwipeProvider({ children }: { children: ReactNode }) {
   const swipeFnRef = useRef<SwipeFn | null>(null);
+  const cancelMouseDrag = useRef<(() => void) | null>(null);
+  const suppressClick = useRef(false);
+
+  useEffect(() => () => cancelMouseDrag.current?.(), []);
 
   const registerSwipe = useCallback((fn: SwipeFn) => {
     swipeFnRef.current = fn;
   }, []);
 
   const onMouseDown = useCallback((e: MouseEvent) => {
+    if (e.button !== 0) return;
+    cancelMouseDrag.current?.();
+    suppressClick.current = false;
     const startX = e.clientX;
-    let dragging = false;
+    const startY = e.clientY;
+    let crossedThreshold = false;
 
-    const onMove = (ev: globalThis.MouseEvent) => {
-      if (!dragging && Math.abs(ev.clientX - startX) > 10) {
-        dragging = true;
-        window.getSelection()?.removeAllRanges();
-      }
-      if (dragging) {
-        ev.preventDefault();
-      }
+    const horizontalDistance = (event: globalThis.MouseEvent) => {
+      const dx = event.clientX - startX;
+      return Math.abs(dx) > Math.abs(event.clientY - startY) ? dx : 0;
     };
 
-    const onUp = (ev: globalThis.MouseEvent) => {
+    function onMove(event: globalThis.MouseEvent) {
+      const dx = Math.abs(horizontalDistance(event));
+      if (dx >= 50) crossedThreshold = true;
+      if (dx > 10) {
+        window.getSelection()?.removeAllRanges();
+        event.preventDefault();
+      }
+    }
+
+    function cancel() {
       document.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseup", onUp);
-      const dx = ev.clientX - startX;
-      if (Math.abs(dx) < 50) return;
-      swipeFnRef.current?.(dx < 0 ? 1 : -1);
-    };
+      window.removeEventListener("blur", cancel);
+      cancelMouseDrag.current = null;
+    }
 
+    function onUp(event: globalThis.MouseEvent) {
+      cancel();
+      const dx = horizontalDistance(event);
+      const swipe = Math.abs(dx) >= 50;
+      suppressClick.current = crossedThreshold || swipe;
+      if (swipe) swipeFnRef.current?.(dx < 0 ? 1 : -1);
+    }
+
+    cancelMouseDrag.current = cancel;
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
+    window.addEventListener("blur", cancel);
+  }, []);
+
+  const onClickCapture = useCallback((event: MouseEvent) => {
+    if (event.detail === 0 || !suppressClick.current) return;
+    suppressClick.current = false;
+    event.preventDefault();
+    event.stopPropagation();
   }, []);
 
   const onDragStart = useCallback((e: DragEvent) => {
@@ -91,7 +121,7 @@ export function PhoneSwipeProvider({ children }: { children: ReactNode }) {
     <PhoneSwipeContext.Provider
       value={{
         registerSwipe,
-        mouseHandlers: { onMouseDown, onDragStart },
+        mouseHandlers: { onMouseDown, onDragStart, onClickCapture },
         onWheel,
       }}
     >

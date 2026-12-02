@@ -20,7 +20,6 @@ interface PageContentProps {
 
 export default function PageContent({ dockProducts, gridProducts }: PageContentProps) {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [searchActive, setSearchActive] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const handleIconSelect = useCallback((product: Product, trigger: HTMLButtonElement) => {
@@ -34,19 +33,17 @@ export default function PageContent({ dockProducts, gridProducts }: PageContentP
     triggerRef.current = null;
   }, []);
 
-  const statusClass = `motion-safe:transition-opacity duration-200 ${searchActive ? "opacity-0 pointer-events-none" : "opacity-100"}`;
-
   return (
-    <main className="flex h-dvh min-h-[36rem] flex-col items-center gap-4 px-3 py-4 sm:px-4">
+    <main className="launcher-page flex h-dvh min-h-[36rem] flex-col items-center gap-4 px-3 py-4 sm:px-4">
       <h1 className="text-center text-3xl leading-none font-bold tracking-tight sm:text-4xl">gAppHub</h1>
       <div className="flex min-h-0 flex-1 items-center justify-center">
         <PhoneSwipeProvider>
           <PhoneFrame>
-            <div className={statusClass}><StatusBar /></div>
-            <div className={statusClass}><DynamicIsland /></div>
-            <div className="relative flex min-h-0 flex-1 flex-col">
-              <IconGrid products={gridProducts} drawerOpen={selectedProduct !== null} onIconSelect={handleIconSelect} onSearchVisibilityChange={setSearchActive} />
-              <div className="pointer-events-none absolute inset-x-0 bottom-[120px] z-10">
+            <StatusBar />
+            <DynamicIsland />
+            <div className="flex min-h-0 flex-1 flex-col pt-11">
+              <IconGrid products={gridProducts} drawerOpen={selectedProduct !== null} onIconSelect={handleIconSelect} />
+              <div className="shrink-0 pb-1">
                 <VittlesWidget />
               </div>
             </div>

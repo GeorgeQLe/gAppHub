@@ -68,19 +68,11 @@ describe("SearchOverlay standalone", () => {
     expect(onDismiss).toHaveBeenCalled();
   });
 
-  it("backdrop click calls onDismiss", () => {
-    const onSearch = vi.fn();
+  it("calls onDismiss when Close search is activated", () => {
     const onDismiss = vi.fn();
-    const { container } = render(
-      <SearchOverlay visible={true} onSearch={onSearch} onDismiss={onDismiss} />
-    );
-    act(() => {
-      vi.runAllTimers();
-    });
-
-    const backdrop = container.querySelector('[role="presentation"]')!;
-    fireEvent.click(backdrop);
-    expect(onDismiss).toHaveBeenCalled();
+    render(<SearchOverlay visible={true} onSearch={vi.fn()} onDismiss={onDismiss} />);
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    expect(onDismiss).toHaveBeenCalledOnce();
   });
 
   it("renders the close icon using the theme foreground", () => {
@@ -132,6 +124,29 @@ describe("Search filtering via IconGrid", () => {
         order: index + 1,
       }),
     );
+
+  it("opens search through a normal button and returns focus on Escape", () => {
+    render(<IconGrid products={products} />);
+    const firstApp = screen.getByRole("button", { name: "Alpha, Live" });
+    firstApp.focus();
+    fireEvent.keyDown(firstApp, { key: "ArrowRight" });
+    expect(screen.getByRole("button", { name: "Bravo, Beta" })).toHaveFocus();
+    const open = screen.getByRole("button", { name: "Search apps" });
+    open.focus();
+    fireEvent.click(open);
+    act(() => { vi.runAllTimers(); });
+
+    const input = screen.getByRole("textbox", { name: "Search apps" });
+    expect(input).toHaveFocus();
+    fireEvent.change(input, { target: { value: "Bravo" } });
+    expect(input).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Bravo, Beta" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Alpha, Live" })).toBeNull();
+
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(open).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Alpha, Live" })).toBeVisible();
+  });
 
   it("pull-down gesture opens search without flattening every page", () => {
     const manyProducts = makeManyProducts(30);

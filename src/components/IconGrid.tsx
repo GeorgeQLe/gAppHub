@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
+import { Search } from "lucide-react";
 import { Product } from "@/types/product";
 import { useAvailableRows } from "@/hooks/useAvailableRows";
 import { usePhoneSwipe } from "@/contexts/PhoneSwipeContext";
@@ -10,7 +11,7 @@ import SearchOverlay from "@/components/SearchOverlay";
 
 const COLS = 4;
 const PULL_DOWN_THRESHOLD = 30;
-const GRID_PAGE_CLASSES = "w-full grid grid-cols-4 justify-items-center gap-x-3 gap-y-4 pt-[52px] pb-[180px] px-4 content-start";
+const GRID_PAGE_CLASSES = "w-full grid grid-cols-4 justify-items-center gap-x-3 gap-y-4 py-1 px-4 content-start";
 
 const BADGE_LABELS: Record<string, string> = {
   L: "live",
@@ -23,10 +24,9 @@ interface IconGridProps {
   products: Product[];
   drawerOpen?: boolean;
   onIconSelect?: (product: Product, trigger: HTMLButtonElement) => void;
-  onSearchVisibilityChange?: (visible: boolean) => void;
 }
 
-export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchVisibilityChange }: IconGridProps) {
+export default function IconGrid({ products, drawerOpen, onIconSelect }: IconGridProps) {
   const gridContainerRef = useRef<HTMLDivElement>(null);
   const iconsPerPage = useAvailableRows(gridContainerRef, drawerOpen);
   const [page, setPage] = useState(0);
@@ -37,9 +37,10 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
   const visibleProducts = showSearch && normalizedSearchTerm ? filterProducts(products, normalizedSearchTerm) : products;
   const pages = chunk(visibleProducts, iconsPerPage);
   const totalPages = pages.length;
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreSearchFocus = useRef(false);
   const touchRef = useRef<{ startX: number; startY: number } | null>(null);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const userInteracted = useRef(false);
   const swipe = usePhoneSwipe();
 
   const goTo = useCallback(
@@ -53,8 +54,11 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
   );
 
   useEffect(() => {
-    onSearchVisibilityChange?.(showSearch);
-  }, [showSearch, onSearchVisibilityChange]);
+    if (!showSearch && restoreSearchFocus.current) {
+      restoreSearchFocus.current = false;
+      searchButtonRef.current?.focus();
+    }
+  }, [showSearch]);
 
   useEffect(() => {
     swipe?.registerSwipe((delta) => {
@@ -70,6 +74,7 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
   }, []);
 
   const handleDismissSearch = useCallback(() => {
+    restoreSearchFocus.current = true;
     setShowSearch(false);
     setSearchTerm("");
   }, []);
@@ -108,21 +113,22 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
 
   const currentPageIcons = pages[safePage] ?? [];
   const iconCount = currentPageIcons.length;
+  const activeIndex = Math.min(focusedIndex, Math.max(0, iconCount - 1));
 
   useEffect(() => {
-    if (userInteracted.current) iconRefs.current[focusedIndex]?.focus();
-  }, [focusedIndex]);
+    if (gridContainerRef.current?.contains(document.activeElement)) {
+      iconRefs.current[activeIndex]?.focus({ preventScroll: true });
+    }
+  }, [activeIndex, iconsPerPage, safePage]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    userInteracted.current = true;
-    if (e.target instanceof HTMLInputElement) return;
-    const col = focusedIndex % COLS;
+    const col = activeIndex % COLS;
 
     switch (e.key) {
       case "ArrowRight": {
         e.preventDefault();
-        if (focusedIndex + 1 < iconCount) {
-          setFocusedIndex(focusedIndex + 1);
+        if (activeIndex + 1 < iconCount) {
+          setFocusedIndex(activeIndex + 1);
         } else if (safePage < totalPages - 1) {
           goTo(safePage + 1);
           setFocusedIndex(0);
@@ -131,8 +137,8 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
       }
       case "ArrowLeft": {
         e.preventDefault();
-        if (focusedIndex > 0) {
-          setFocusedIndex(focusedIndex - 1);
+        if (activeIndex > 0) {
+          setFocusedIndex(activeIndex - 1);
         } else if (safePage > 0) {
           goTo(safePage - 1);
           const prevCount = pages[safePage - 1].length;
@@ -142,7 +148,7 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
       }
       case "ArrowDown": {
         e.preventDefault();
-        const next = focusedIndex + COLS;
+        const next = activeIndex + COLS;
         if (next < iconCount) {
           setFocusedIndex(next);
         } else if (safePage < totalPages - 1) {
@@ -153,7 +159,7 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
       }
       case "ArrowUp": {
         e.preventDefault();
-        const prev = focusedIndex - COLS;
+        const prev = activeIndex - COLS;
         if (prev >= 0) {
           setFocusedIndex(prev);
         } else if (safePage > 0) {
@@ -182,42 +188,49 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
   };
 
   return (
-    <div
-      ref={gridContainerRef}
-      className="overflow-hidden flex-1 relative"
-      role="grid"
-      aria-label="Product apps"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      onKeyDown={handleKeyDown}
-    >
-      <SearchOverlay
-        visible={showSearch}
-        onSearch={handleSearch}
-        onDismiss={handleDismissSearch}
-      />
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="shrink-0 px-4 pb-1">
+        <button
+          ref={searchButtonRef}
+          type="button"
+          hidden={showSearch}
+          aria-expanded={showSearch}
+          aria-controls="product-apps-search"
+          onClick={() => setShowSearch(true)}
+          className="flex h-11 w-full items-center gap-2 rounded-xl bg-surface px-3 text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-blue-500"
+        >
+          <Search aria-hidden="true" size={17} />
+          Search apps
+        </button>
+        <SearchOverlay visible={showSearch} onSearch={handleSearch} onDismiss={handleDismissSearch} />
+      </div>
 
-      {visibleProducts.length === 0 ? (
-        <div className="flex items-center justify-center h-full text-base text-muted">
-          No apps found
-        </div>
-      ) : (
-        <>
+      <div
+        ref={gridContainerRef}
+        className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
+        role="grid"
+        aria-label="Product apps"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onKeyDown={handleKeyDown}
+      >
+        {visibleProducts.length === 0 ? (
+          <div className="flex h-full items-center justify-center text-base text-muted">
+            No apps found
+          </div>
+        ) : (
           <div
-            className="flex h-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
+            className="flex min-h-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
             style={{ transform: `translateX(-${safePage * 100}%)` }}
           >
             {pages.map((pageProducts, i) => (
-              <div
-                key={i}
-                className={`flex-shrink-0 ${GRID_PAGE_CLASSES}`}
-              >
+              <div key={i} className={`flex-shrink-0 ${GRID_PAGE_CLASSES}`}>
                 {pageProducts.map((p, j) =>
                   i === safePage ? (
                     <AppIcon
                       product={p}
                       key={p.id}
-                      tabIndex={j === focusedIndex ? 0 : -1}
+                      tabIndex={j === activeIndex ? 0 : -1}
                       onSelect={onIconSelect}
                       ref={(el) => {
                         iconRefs.current[j] = el;
@@ -230,11 +243,11 @@ export default function IconGrid({ products, drawerOpen, onIconSelect, onSearchV
               </div>
             ))}
           </div>
-          <div className="pointer-events-auto absolute inset-x-0 bottom-[90px] z-20">
-            <PageDots total={totalPages} active={safePage} onChange={goTo} />
-          </div>
-        </>
-      )}
+        )}
+      </div>
+      <div className="min-h-11 shrink-0">
+        <PageDots total={totalPages} active={safePage} onChange={goTo} />
+      </div>
     </div>
   );
 }

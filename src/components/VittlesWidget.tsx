@@ -66,6 +66,7 @@ export default function VittlesWidget() {
       <AnimatePresence>
         {expanded && (
           <motion.div
+            data-vittles-panel
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -75,7 +76,7 @@ export default function VittlesWidget() {
               opacity: { duration: 0.15 },
               marginTop: { type: "spring", stiffness: 400, damping: 30 },
             }}
-            className="relative max-h-48 w-full max-w-[calc(100%-32px)] overflow-y-auto overscroll-contain rounded-2xl border backdrop-blur-xl"
+            className="relative max-h-[min(12rem,16dvh)] w-full max-w-[calc(100%-32px)] overflow-y-auto overscroll-contain rounded-2xl border backdrop-blur-xl"
             style={{
               background: `linear-gradient(180deg, ${VITTLES.colors.cardBg}, ${VITTLES.colors.bg})`,
               borderColor: VITTLES.colors.border,

@@ -51,7 +51,7 @@ export default function Dock({ products, onIconSelect }: DockProps) {
       role="toolbar"
       aria-label="Pinned apps"
       onKeyDown={handleKeyDown}
-      className="absolute bottom-0 left-0 right-0 flex items-center justify-around gap-3 rounded-b-[38px] border-t border-phone-border/45 bg-dock px-4 pt-2 pb-4 backdrop-blur-[20px]"
+      className="relative flex w-full shrink-0 items-center justify-around gap-3 rounded-b-[38px] border-t border-phone-border/45 bg-dock px-4 pt-2 pb-4 backdrop-blur-[20px]"
     >
       {products.map((p, i) => (
         <AppIcon

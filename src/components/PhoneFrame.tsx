@@ -37,10 +37,11 @@ export default function PhoneFrame({ children }: { children?: React.ReactNode })
               background: "var(--phone-screen)",
             }}
             onMouseDown={(event) => {
-              if (event.target instanceof Element && event.target.closest('[role="dialog"]')) return;
+              if (event.target instanceof Element && event.target.closest('[role="dialog"], input, textarea, select, [aria-controls="product-apps-search"]')) return;
               swipe?.mouseHandlers.onMouseDown(event);
             }}
             onDragStart={swipe?.mouseHandlers.onDragStart}
+            onClickCapture={swipe?.mouseHandlers.onClickCapture}
           >
             {children}
           </div>
