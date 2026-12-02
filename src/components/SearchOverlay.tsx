@@ -57,13 +57,13 @@ export default function SearchOverlay({
           onKeyDown={handleKeyDown}
           placeholder="Search apps..."
           aria-label="Search apps"
-          className="flex-1 h-9 px-3 text-sm text-black placeholder:text-black/40 bg-white/80 backdrop-blur-[10px] rounded-xl outline-none"
+          className="h-11 min-w-0 flex-1 rounded-xl bg-[var(--launcher-surface)] px-3 text-base text-foreground placeholder:text-[var(--launcher-muted)] focus-visible:outline-2 focus-visible:outline-offset-2"
         />
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Close search"
-          className="flex items-center justify-center w-7 h-7 rounded-full bg-white/30 text-black text-base leading-none active:bg-white/50"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--launcher-elevated)] text-lg leading-none text-foreground"
         >
           ×
         </button>

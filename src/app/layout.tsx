@@ -21,8 +21,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f7",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#12151d" },
+  ],
 };
+
+const savedThemeScript = 'try { const theme = localStorage.getItem("gapphub-color-mode"); if (theme === "light" || theme === "dark") document.documentElement.dataset.launcherTheme = theme; } catch {}';
 
 export default function RootLayout({
   children,
@@ -30,7 +35,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: savedThemeScript }} /></head>
       <body className="min-h-dvh flex flex-col font-sans">{children}</body>
     </html>
   );

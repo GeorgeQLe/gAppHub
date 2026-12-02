@@ -91,8 +91,8 @@ describe("AppIcon interaction classes", () => {
       <AppIcon product={makeProduct()} />
     );
     const link = container.querySelector("button")!;
-    expect(link.className).toContain("hover:scale-105");
-    expect(link.className).toContain("active:scale-[0.92]");
+    expect(link.className).toContain("motion-safe:hover:scale-105");
+    expect(link.className).toContain("motion-safe:active:scale-[0.96]");
   });
 });
 

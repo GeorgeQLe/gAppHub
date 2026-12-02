@@ -19,8 +19,8 @@ export default function StatusBar() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-[48px]">
-      <span className="absolute left-6 top-[22px] -translate-y-1/2 text-xs font-semibold text-[#1d1d1f]" suppressHydrationWarning>{time}</span>
+    <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-[48px] text-foreground">
+      <span className="absolute left-6 top-[22px] -translate-y-1/2 text-xs font-semibold" suppressHydrationWarning>{time}</span>
 
       <div className="absolute right-6 top-[22px] -translate-y-1/2 flex items-center">
         {/* Battery */}
@@ -37,13 +37,13 @@ export default function StatusBar() {
             width="23"
             height="11"
             rx="2.5"
-            stroke="#1d1d1f"
+            stroke="currentColor"
             strokeWidth="1"
           />
-          <rect x="2" y="2" width="20" height="8" rx="1.5" fill="#1d1d1f" />
+          <rect x="2" y="2" width="20" height="8" rx="1.5" fill="currentColor" />
           <path
             d="M25 4v4a2 2 0 0 0 0-4Z"
-            fill="#1d1d1f"
+            fill="currentColor"
             opacity="0.4"
           />
         </svg>

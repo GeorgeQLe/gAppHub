@@ -26,8 +26,8 @@ export default function PageDots({ total, active, onChange }: PageDotsProps) {
           <span
             className={`rounded-full transition-all duration-200 ${
               i === active
-                ? "h-2 w-2 bg-[#1d1d1f]"
-                : "h-1.5 w-1.5 bg-[#1d1d1f]/35"
+                ? "h-2 w-2 bg-foreground"
+                : "h-1.5 w-1.5 bg-foreground/35"
             }`}
           />
         </button>

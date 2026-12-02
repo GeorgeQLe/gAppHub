@@ -34,14 +34,14 @@ describe("PageDots", () => {
     expect(tabs).toHaveLength(3);
   });
 
-  it("active dot has dark class, inactive has translucent dark class", () => {
+  it("uses the theme foreground for active and inactive dots", () => {
     render(<PageDots total={3} active={1} />);
     const tabs = screen.getAllByRole("tab");
     const dots = tabs.map((tab) => tab.querySelector("span")!);
-    expect(dots[0].className).toContain("bg-[#1d1d1f]/35");
-    expect(dots[1].className).toContain("bg-[#1d1d1f]");
-    expect(dots[1].className).not.toContain("bg-[#1d1d1f]/35");
-    expect(dots[2].className).toContain("bg-[#1d1d1f]/35");
+    expect(dots[0]).toHaveClass("bg-foreground/35");
+    expect(dots[1]).toHaveClass("bg-foreground");
+    expect(dots[1]).not.toHaveClass("bg-foreground/35");
+    expect(dots[2]).toHaveClass("bg-foreground/35");
   });
 
   it("returns null when total <= 1", () => {

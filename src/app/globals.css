@@ -1,8 +1,35 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light dark;
   --background: #f5f5f7;
   --foreground: #1d1d1f;
+  --page-end: #fff;
+  --phone-start: #e8ecf4;
+  --phone-end: #f5f0f6;
+  --launcher-surface: #fff;
+  --launcher-elevated: #eff1f7;
+  --launcher-muted: #535962;
+  --launcher-line: #b8c0cc;
+  --launcher-action: #1559ce;
+}
+
+:root[data-launcher-theme="dark"] { color-scheme: dark; }
+:root[data-launcher-theme="light"] { color-scheme: light; }
+
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --background: light-dark(#f5f5f7, #12151d);
+    --foreground: light-dark(#1d1d1f, #eef0f6);
+    --page-end: light-dark(#fff, #191c25);
+    --phone-start: light-dark(#e8ecf4, #242b3c);
+    --phone-end: light-dark(#f5f0f6, #221e30);
+    --launcher-surface: light-dark(#fff, #242a38);
+    --launcher-elevated: light-dark(#eff1f7, #30374a);
+    --launcher-muted: light-dark(#535962, #bbc4d4);
+    --launcher-line: light-dark(#b8c0cc, #626d82);
+    --launcher-action: light-dark(#1559ce, #275ec0);
+  }
 }
 
 @theme inline {
@@ -19,7 +46,7 @@ html {
 }
 
 body {
-  background: linear-gradient(to bottom, #f5f5f7, #ffffff);
+  background: linear-gradient(to bottom, var(--background), var(--page-end));
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
@@ -29,6 +56,42 @@ body {
 
 .tablet-scale {
   transform-origin: top center;
+}
+
+.launcher-theme-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--launcher-line);
+  border-radius: 999px;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.launcher-theme-button:hover { background: var(--launcher-elevated); }
+
+.launcher-theme-button:focus-visible {
+  outline: 2px solid var(--launcher-action);
+  outline-offset: 3px;
+}
+
+.launcher-preloader { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .launcher-preloader {
+    display: block;
+    position: absolute;
+    z-index: 25;
+    inset: 0;
+    background: var(--phone-start);
+    pointer-events: none;
+    animation: launcher-reveal 260ms ease-out forwards;
+  }
+
+  @keyframes launcher-reveal {
+    to { opacity: 0; visibility: hidden; }
+  }
 }
 
 @media (min-width: 768px) {

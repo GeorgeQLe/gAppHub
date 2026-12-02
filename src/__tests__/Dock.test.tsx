@@ -39,13 +39,6 @@ describe("Dock", () => {
     expect(buttons).toHaveLength(4);
   });
 
-  it("has frosted glass classes", () => {
-    const { container } = render(<Dock products={dockProducts} />);
-    const dock = container.firstElementChild!;
-    expect(dock.className).toContain("backdrop-blur-[20px]");
-    expect(dock.className).toContain("bg-white/[0.72]");
-  });
-
   it("calls onIconSelect when a dock icon is clicked", () => {
     const onIconSelect = vi.fn();
     render(<Dock products={dockProducts} onIconSelect={onIconSelect} />);

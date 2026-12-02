@@ -31,7 +31,7 @@ export default function PhoneFrame({ children }: { children?: React.ReactNode })
             className="relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-3xl md:w-full md:flex-1 md:rounded-[38px]"
             style={{
               aspectRatio: "375 / 812",
-              background: "linear-gradient(to bottom, #e8ecf4, #f5f0f6)",
+              background: "linear-gradient(to bottom, var(--phone-start), var(--phone-end))",
             }}
             {...swipe?.mouseHandlers}
           >

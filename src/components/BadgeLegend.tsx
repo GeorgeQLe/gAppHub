@@ -21,12 +21,12 @@ export default function BadgeLegend() {
           >
             {item.letter}
           </span>
-          <span className="text-xs text-[#6e6e73]">{item.label}</span>
+          <span className="text-sm text-[var(--launcher-muted)]">{item.label}</span>
         </div>
       ))}
       <div className="relative flex items-center gap-1.5">
         <span className="flex items-center justify-center w-4 h-4 rounded-[22.5%] bg-gradient-to-br from-slate-700 to-slate-900 grayscale opacity-50" />
-        <span className="text-xs text-[#6e6e73]">Deprecated</span>
+        <span className="text-sm text-[var(--launcher-muted)]">Deprecated</span>
       </div>
     </div>
   );

@@ -44,7 +44,7 @@ const AppIcon = forwardRef<HTMLButtonElement, AppIconProps>(function AppIcon(
         onClick={() => onSelect?.(product)}
         aria-label={compositeLabel}
         tabIndex={tabIndex}
-        className="flex flex-col items-center gap-1 transition-all duration-150 ease-out hover:scale-105 hover:-translate-y-0.5 active:scale-[0.92] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
+        className="flex flex-col items-center gap-1 motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:scale-105 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
       >
         <div className="relative">
           {CUSTOM_ICON_IDS.has(product.id) ? (
@@ -87,8 +87,8 @@ const AppIcon = forwardRef<HTMLButtonElement, AppIconProps>(function AppIcon(
           )}
         </div>
         <span
-          className={`max-w-[68px] truncate text-center text-[10px] font-medium leading-tight ${
-            deprecated ? "text-gray-500" : "text-[#333]"
+          className={`max-w-[68px] truncate text-center text-xs font-medium leading-tight ${
+            deprecated ? "text-[var(--launcher-muted)]" : "text-foreground"
           }`}
         >
           {product.name}

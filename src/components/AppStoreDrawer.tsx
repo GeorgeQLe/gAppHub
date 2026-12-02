@@ -3,7 +3,6 @@
 import { createElement, useEffect, useRef, useCallback, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { Product } from "@/types/product";
 import {
@@ -114,7 +113,7 @@ export default function AppStoreDrawer({ product, onClose }: AppStoreDrawerProps
             role="dialog"
             aria-modal="true"
             aria-label={`${product.name} details`}
-            className="absolute bottom-0 left-0 right-0 z-40 h-[80%] transform-gpu overflow-hidden rounded-t-2xl bg-white will-change-transform [backface-visibility:hidden] [contain:paint]"
+            className="absolute bottom-0 left-0 right-0 z-40 h-[80%] transform-gpu overflow-hidden rounded-t-2xl bg-[var(--launcher-surface)] will-change-transform [backface-visibility:hidden] [contain:paint]"
             variants={sheetVariants}
             initial="hidden"
             animate="visible"
@@ -136,8 +135,8 @@ export default function AppStoreDrawer({ product, onClose }: AppStoreDrawerProps
           >
             <div className="h-full overflow-y-auto">
               {/* Drag handle */}
-              <div className="sticky top-0 z-10 bg-white pt-3 pb-0">
-                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-gray-300" />
+              <div className="sticky top-0 z-10 bg-[var(--launcher-surface)] pt-3 pb-0">
+                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--launcher-line)]" />
               </div>
 
               <div className="px-5 pb-8">
@@ -146,7 +145,7 @@ export default function AppStoreDrawer({ product, onClose }: AppStoreDrawerProps
                   <DrawerIcon product={product} />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="truncate text-base font-bold text-gray-900">
+                      <span className="text-xl font-bold leading-tight tracking-tight text-foreground">
                         {product.name}
                       </span>
                       {product.badge && (
@@ -164,31 +163,30 @@ export default function AppStoreDrawer({ product, onClose }: AppStoreDrawerProps
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${product.name} in new tab`}
-                    className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-blue-500 px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-blue-600 active:bg-blue-700"
+                    className="inline-flex min-h-11 flex-shrink-0 items-center rounded-full bg-[var(--launcher-action)] px-4 text-sm font-semibold text-white hover:bg-blue-700 motion-safe:transition motion-safe:hover:-translate-y-0.5"
                   >
                     Open
-                    <ExternalLink size={14} />
                   </a>
                 </div>
 
                 {/* Description */}
-                <p className="mt-4 text-sm leading-relaxed text-gray-600">
+                <p className="mt-5 text-lg leading-relaxed text-[var(--launcher-muted)]">
                   {product.longDescription ?? product.description}
                 </p>
 
                 {/* Screenshots carousel */}
                 {product.screenshots && product.screenshots.length > 0 && (
                   <div className="mt-5">
-                    <h3 className="mb-2 text-sm font-semibold text-gray-900">Screenshots</h3>
-                    <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
+                    <h3 className="mb-3 text-lg font-semibold tracking-tight text-foreground">Screenshots</h3>
+                    <div role="region" aria-label="Screenshots" tabIndex={0} className="-mx-5 flex snap-x snap-proximity gap-4 overflow-x-auto px-5 pb-2">
                       {product.screenshots.map((src, i) => (
                         <Image
                           key={i}
                           src={src}
                           alt={`${product.name} screenshot ${i + 1}`}
-                          width={320}
-                          height={200}
-                          className="max-h-[200px] flex-shrink-0 snap-center rounded-lg object-cover"
+                          width={400}
+                          height={250}
+                          className="max-h-[250px] w-[min(80vw,320px)] shrink-0 snap-center rounded-lg object-contain"
                           draggable={false}
                         />
                       ))}
@@ -199,12 +197,12 @@ export default function AppStoreDrawer({ product, onClose }: AppStoreDrawerProps
                 {/* Testimonials */}
                 {product.testimonials && product.testimonials.length > 0 && (
                   <div className="mt-5">
-                    <h3 className="mb-2 text-sm font-semibold text-gray-900">Testimonials</h3>
+                    <h3 className="mb-3 text-lg font-semibold tracking-tight text-foreground">Testimonials</h3>
                     <div className="flex flex-col gap-3">
                       {product.testimonials.map((t, i) => (
-                        <div key={i} className="rounded-lg bg-gray-50 p-3">
-                          <p className="text-sm italic text-gray-700">&ldquo;{t.text}&rdquo;</p>
-                          <p className="mt-1 text-xs text-gray-500">&mdash; {t.author}</p>
+                        <div key={i} className="rounded-lg bg-[var(--launcher-elevated)] p-4">
+                          <p className="text-lg text-foreground">&ldquo;{t.text}&rdquo;</p>
+                          <p className="mt-2 text-sm text-[var(--launcher-muted)]">&mdash; {t.author}</p>
                         </div>
                       ))}
                     </div>

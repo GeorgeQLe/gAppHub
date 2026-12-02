@@ -10,7 +10,7 @@ import SearchOverlay from "@/components/SearchOverlay";
 
 const COLS = 4;
 const PULL_DOWN_THRESHOLD = 30;
-const GRID_PAGE_CLASSES = "w-full grid grid-cols-4 justify-items-center gap-x-5 gap-y-4 pt-[52px] pb-[180px] px-4 content-start";
+const GRID_PAGE_CLASSES = "w-full grid grid-cols-4 justify-items-center gap-x-5 gap-y-4 pt-[52px] pb-[196px] px-4 content-start";
 
 const BADGE_LABELS: Record<string, string> = {
   L: "live",
@@ -199,7 +199,7 @@ export default function IconGrid({ products, drawerOpen, shimmer, onIconSelect, 
       />
 
       {visibleProducts.length === 0 ? (
-        <div className="flex items-center justify-center h-full text-white/60 text-sm">
+        <div className="flex h-full items-center justify-center text-base text-[var(--launcher-muted)]">
           No apps found
         </div>
       ) : (

@@ -90,13 +90,11 @@ describe("Dock accessibility", () => {
     expect(toolbar).toHaveAttribute("aria-label", "Pinned apps");
   });
 
-  it("has frosted glass and inset highlight classes", () => {
+  it("uses the theme surface and border for the pinned toolbar", () => {
     const { container } = render(<Dock products={dockProducts} />);
     const dock = container.firstElementChild!;
-    expect(dock.className).toContain("bg-white/[0.72]");
-    expect(dock.className).toContain(
-      "shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]",
-    );
+    expect(dock.className).toContain("bg-[var(--launcher-surface)]");
+    expect(dock.className).toContain("border-[var(--launcher-line)]");
   });
 });
 
