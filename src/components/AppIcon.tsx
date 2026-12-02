@@ -37,14 +37,14 @@ const AppIcon = forwardRef<HTMLButtonElement, AppIconProps>(function AppIcon(
   const firstLetter = product.name.charAt(0).toUpperCase();
 
   return (
-    <div role="gridcell">
+    <div role="gridcell" className="min-w-0">
       <button
         ref={ref}
         type="button"
         onClick={() => onSelect?.(product)}
         aria-label={compositeLabel}
         tabIndex={tabIndex}
-        className="flex flex-col items-center gap-1 motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:scale-105 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
+        className="flex w-full min-w-0 flex-col items-center gap-1 motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:scale-105 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
       >
         <div className="relative">
           {CUSTOM_ICON_IDS.has(product.id) ? (
@@ -87,7 +87,7 @@ const AppIcon = forwardRef<HTMLButtonElement, AppIconProps>(function AppIcon(
           )}
         </div>
         <span
-          className={`max-w-[68px] truncate text-center text-xs font-medium leading-tight ${
+          className={`w-full max-w-[68px] truncate text-center text-xs font-medium leading-tight ${
             deprecated ? "text-[var(--launcher-muted)]" : "text-foreground"
           }`}
         >

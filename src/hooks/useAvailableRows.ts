@@ -7,8 +7,8 @@ const LABEL_HEIGHT = 18;
 const GAP_Y = 16; // gap-y-4 = 1rem = 16px
 const ROW_HEIGHT = ICON_HEIGHT + LABEL_HEIGHT + GAP_Y;
 const PT = 52;
-const PB = 196;
-const MIN_ROWS = 3;
+const PB = 200;
+const MIN_ROWS = 1;
 const MAX_ROWS = 6;
 const COLS = 4;
 

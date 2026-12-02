@@ -52,7 +52,7 @@ export default function Dock({ products, shimmer, onIconSelect }: DockProps) {
       role="toolbar"
       aria-label="Pinned apps"
       onKeyDown={handleKeyDown}
-      className="absolute bottom-0 left-0 right-0 flex items-center justify-around rounded-b-[38px] border-t border-[var(--launcher-line)] bg-[var(--launcher-surface)] px-4 pb-4 pt-2"
+      className="absolute bottom-0 left-0 right-0 grid grid-cols-4 items-center gap-x-1 rounded-b-[38px] border-t border-[var(--launcher-line)] bg-[var(--launcher-surface)] px-2 pb-4 pt-2 sm:gap-x-4 sm:px-4"
     >
       {products.map((p, i) => (
         <AppIcon

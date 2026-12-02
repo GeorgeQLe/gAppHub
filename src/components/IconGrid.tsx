@@ -10,7 +10,7 @@ import SearchOverlay from "@/components/SearchOverlay";
 
 const COLS = 4;
 const PULL_DOWN_THRESHOLD = 30;
-const GRID_PAGE_CLASSES = "w-full grid grid-cols-4 justify-items-center gap-x-5 gap-y-4 pt-[52px] pb-[196px] px-4 content-start";
+const GRID_PAGE_CLASSES = "grid w-full grid-cols-4 content-start gap-x-1 gap-y-4 px-2 pb-[200px] pt-[52px] sm:gap-x-4 sm:px-4";
 
 const BADGE_LABELS: Record<string, string> = {
   L: "live",
