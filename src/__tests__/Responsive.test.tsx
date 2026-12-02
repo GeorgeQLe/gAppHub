@@ -14,7 +14,7 @@ describe("PhoneFrame — mobile", () => {
     const outer = container.firstElementChild!;
     expect(outer.className).toContain("border-2");
     expect(outer.className).toContain("rounded-3xl");
-    expect(outer.className).toContain("h-[min(194.88vw,100%)]");
+    expect(outer).toHaveClass("h-full", "w-full");
     expect(outer.className).toContain("max-h-full");
   });
 

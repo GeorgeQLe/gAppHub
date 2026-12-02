@@ -75,7 +75,7 @@ export default function PageContent({ dockProducts, gridProducts, variant }: Pag
           {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
         </button>
       </header>
-      <div className="flex h-[min(78dvh,55rem)] min-h-[25rem] shrink-0 items-center justify-center md:h-auto md:min-h-0 md:flex-1">
+      <div className="flex h-[clamp(34rem,78dvh,55rem)] w-full shrink-0 items-center justify-center md:h-auto md:min-h-0 md:flex-1">
         <PhoneSwipeProvider>
           <PhoneFrame>
             <div className={`transition-opacity duration-200 ${chromeVisibility}`}><StatusBar /></div>

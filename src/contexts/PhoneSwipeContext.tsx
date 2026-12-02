@@ -68,6 +68,7 @@ export function PhoneSwipeProvider({ children }: { children: ReactNode }) {
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const onWheel = useCallback((e: globalThis.WheelEvent) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || (e.target instanceof Element && e.target.closest('[role="dialog"]'))) return;
     e.preventDefault();
     wheelAccum.current += e.deltaX;
 
